@@ -16,6 +16,8 @@ Plug 'simnalamburt/vim-mundo'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-sleuth'
 Plug 'thinca/vim-localrc'
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 call plug#end()
 
 """""""""""""""
@@ -93,7 +95,8 @@ if &t_Co > 2 || has("gui_running")
     let g:allcolors = map(split(globpath(&runtimepath . ",/usr/share/vim-scripts/color_sampler_pack/", 'colors/*.vim'), "\n"), 'fnamemodify(v:val, ":t:r")')
     let g:allairline = map(split(globpath(&runtimepath, 'plugged/vim-airline-themes/autoload/airline/themes/*.vim'), "\n"), 'fnamemodify(v:val, ":t:r")')
 
-    let g:favcolors = [ 'badwolf', 'darkblue', 'desert', 'elflord', 'evening', 'flattown', 'gentooish', 'gotham', 'greenvision', 'industry', 'jellyx', 'koehler', 'leo', 'lettuce', 'lodestone', 'murphy', 'pablo', 'ron', 'slate', 'Sunburst', 'torte', 'vividchalk', 'mustang', 'anokha', 'anotherdark', 'astroboy', 'asu1dark', 'autumnleaf', 'bigbang', 'blacksea', 'bluegreen', 'breeze', 'brookstream', 'calmar256-dark', 'candy', 'candycode', 'clarity', 'colorer', 'dante', 'darkZ', 'darkblue2', 'darkbone', 'darkburn', 'darkslategray', 'darkspectrum', 'dejavu', 'desert256', 'desertEx', 'dusk', 'dw_blue', 'dw_green', 'dw_orange', 'dw_purple', 'dw_red', 'dw_yellow', 'earendel', 'ekvoli', 'fnaqevan', 'freya', 'fruity', 'fu', 'golden', 'guardian', 'herald', 'inkpot', 'jammy', 'jellybeans', 'kellys', 'liquidcarbon', 'manuscript', 'marklar', 'maroloccio', 'masmed', 'matrix', 'metacosm', 'midnight2', 'molokai', 'moss', 'motus', 'navajo-night', 'neon', 'neverness', 'night', 'night_vision', 'nightshimmer', 'no_quarter', 'northland', 'oceanblack', 'oceandeep', 'railscasts', 'rdark', 'relaxedgreen', 'rootwater', 'sea', 'settlemyer', 'softblue', 'sorcerer', 'synic', 'tabula', 'tango', 'tango2', 'tesla', 'tir_black', 'twilight', 'two2tango', 'vibrantink', 'vimhut', 'wombat', 'wuye', 'xoria256', 'zenburn', 'zendnb', 'zmrok' ]
+    let g:favcolors = [ 'badwolf', 'darkblue', 'desert', 'elflord', 'evening', 'flattown', 'gentooish', 'gotham', 'greenvision', 'industry', 'jellyx', 'koehler', 'leo', 'lettuce', 'lodestone', 'murphy', 'pablo', 'ron', 'slate', 'Sunburst', 'torte', 'vividchalk', 'mustang' ]
+    let g:favcolors = g:favcolors + [ 'adaryn', 'anokha', 'anotherdark', 'aqua', 'astronaut', 'astroboy', 'asu1dark', 'baycomb', 'bigbang', 'blackbeauty', 'blacksea', 'bluegreen', 'borland', 'breeze', 'brookstream', 'calmar256-dark', 'camo', 'candycode', 'candy', 'chocolateliquor', 'clarity', 'colorer', 'dante', 'darkblue2', 'darkbone', 'darkburn', 'darkslategray', 'darkspectrum', 'darkZ', 'deepblue', 'dejavu', 'denim', 'desert256', 'desertEx', 'dusk', 'dw_blue', 'dw_green', 'dw_orange', 'dw_purple', 'dw_red', 'dw_yellow', 'earendel', 'ekvoli', 'fnaqevan', 'freya', 'fruity', 'fu', 'golden', 'guardian', 'herald', 'inkpot', 'jammy', 'jellybeans', 'kellys', 'liquidcarbon', 'lucius', 'luinnar', 'manuscript', 'manxome', 'marklar', 'maroloccio', 'masmed', 'matrix', 'metacosm', 'midnight2', 'mizore', 'molokai', 'moss', 'motus', 'navajo-night', 'neon', 'neverness', 'night', 'night_vision', 'nightshimmer', 'no_quarter', 'northland', 'oceanblack', 'oceandeep', 'olive', 'paradox', 'peaksea', 'psclone', 'railscasts', 'rdark', 'relaxedgreen', 'robinhood', 'rootwater', 'sea', 'settlemyer', 'softblue', 'sorcerer', 'synic', 'tabula', 'tango', 'tango2', 'tesla', 'tir_black', 'twilight', 'two2tango', 'vibrantink', 'vimhut', 'wombat', 'wuye', 'xoria256', 'zenburn', 'zendnb', 'zmrok' ]
     let g:colors = g:favcolors
     let g:colors_last = 0
     let g:seed = srand()
@@ -297,9 +300,9 @@ autocmd BufEnter * :syntax sync fromstart
 autocmd BufEnter * set formatoptions-=cro
 
 
-"""""""""""""""""
-" Miscellaneous "
-"""""""""""""""""
+""""""""""""""""""""""""
+" Plugin Configuration "
+""""""""""""""""""""""""
 
 " Sleuth disable auto indent
 let g:did_indent_on = 0
@@ -308,6 +311,22 @@ let g:did_indent_on = 0
 "set rtp+=/usr/local/lib/python3.7/dist-packages/powerline/bindings/vim/
 let g:airline_powerline_fonts=1
 
+" Initialize fzf plugin
+if executable('fzf')
+    let g:fzf_vim = {}
+
+    nnoremap <leader>o :Files<cr>
+
+    " Mapping selecting mappings
+    nmap <leader><tab> <plug>(fzf-maps-n)
+    xmap <leader><tab> <plug>(fzf-maps-x)
+    omap <leader><tab> <plug>(fzf-maps-o)
+
+    " Insert mode completion
+    imap <c-x><c-k> <plug>(fzf-complete-word)
+    imap <c-x><c-f> <plug>(fzf-complete-path)
+    imap <c-x><c-l> <plug>(fzf-complete-line)
+endif
 
 "Setup rust-analyzer
 if executable('rust-analyzer')
