@@ -6,8 +6,8 @@ Tmux Commands:
 
 Tmux Key Bindings:
 
-    C-a 0-9		    Switch to a specific window (starts at 0)
-    C-a :		    Enter a command
+    C-b 0-9		    Switch to a specific window (starts at 0)
+    C-b :		    Enter a command
 
 
 
@@ -19,6 +19,6 @@ Screen Key Bindings:
 
 Keys Only In Screen Only:
 
-    C-a a		    Switches to the last window
+    C-b b		    Switches to the last window
 
 

@@ -9,10 +9,11 @@ PreviewSize=16
 SidePadding=0
 
 [ExtractDialog]
-3 screens: Height=560
-3 screens: Width=1266
+3 screens: Height=480
+3 screens: Width=873
 DP-0 DP-2 DP-4 Height 1920x1080 DP-0=560
 DP-0 DP-2 DP-4 Width 1920x1080 DP-0=1266
+DirHistory[$e]=$HOME/,/media/media/Personal Media/My Pictures/Equipment/2025-01-27 BigBoy and k30p Frontpanels/,/media/media/Personal Media/My Pictures/Equipment/2024-12-22 Completed k30p and MemBird Woodcock/
 
 [General]
 GlobalViewProps=true
@@ -23,9 +24,6 @@ ViewPropsTimestamp=2021,10,4,16,16,22
 [KFileDialog Settings]
 Places Icons Auto-resize=false
 Places Icons Static Size=22
-Recent Files[$e]=bddjsMD.png,file:$HOME/misc/Space/bddjsMD.jpg,file:$HOME/misc/Space/bddjsMD.png
-Recent URLs[$e]=file:$HOME/misc/Space/,file:$HOME/
-detailViewIconSize=16
 
 [KPropertiesDialog]
 3 screens: Height=603
@@ -41,14 +39,10 @@ DP-0 DP-4 DP-2 Width 1920x1080 DP-0=412
 
 [MainWindow]
 MenuBar=Disabled
-ToolBarsMovable=Disabled
 
 [Open-with settings]
 CompletionMode=1
 History=gvim,ghex,kicad,ghex\\\\,okteta
 
 [PreviewSettings]
-Plugins=audiothumbnail,comicbookthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,opendocumentthumbnail,svgthumbnail,webarchivethumbnail
-
-[Search]
-What=Content
+Plugins=audiothumbnail,comicbookthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,opendocumentthumbnail,gdk-pixbuf-thumbnailer,svgthumbnail

@@ -8,13 +8,12 @@ State=AAAA/wAAAAD9AAAAAQAAAAAAAAEQAAAD+PwCAAAAAvsAAAAcAFMAUwBIAE0AYQBuAGEAZwBlAH
 [Desktop Entry]
 DefaultProfile=WhiteOnBlack.profile
 
+[FileDialogSize]
+3 screens: Height=648
+3 screens: Width=1151
+
 [General]
 ConfigVersion=1
-
-[KFileDialog Settings]
-Recent Files[$e]=JWST_Carina_Nebula_UHD.png,file:$HOME/misc/Space/bddjsMD.jpg,file:$HOME/misc/Space/JWST_Carina_Nebula_UHD.png
-Recent URLs[$e]=file:$HOME/misc/Space/,file:$HOME/
-detailViewIconSize=16
 
 [KonsoleWindow]
 RememberWindowSize=false
@@ -164,7 +163,9 @@ DP-4 Width 1920x1080=958
 DP-4 Width 1920x1080 DP-4=958
 MenuBar=Disabled
 StatusBar=Disabled
-ToolBarsMovable=Disabled
+
+[SaveHistory Settings]
+Recent URLs[$e]=file:///media/work/retroverse
 
 [UiSettings]
 ColorScheme=

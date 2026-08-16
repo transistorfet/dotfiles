@@ -48,6 +48,7 @@ gf		Goto File under cursor
 
 
 COPY/PASTE
+----------
 
 :reg		Display the contents of copy registers
 ""p		Paste the contents of the " register, which is the visual select
@@ -58,4 +59,10 @@ COPY/PASTE
 :set mouse=a	When using mouse through SSH to set cursor, highlight, and adjust window sizes
 
 
+FUZZY SEARCH
+------------
+
+\o		Open a file using the fuzzy search dialog
+:Windows	Find and jump to an open window
+:Commits	Show a list of git commits in the current repository (short log)
 

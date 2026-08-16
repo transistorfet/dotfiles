@@ -8,16 +8,6 @@
 # for ssh logins, install and configure the libpam-umask package.
 #umask 022
 
-# yazi integration
-function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-		builtin cd -- "$cwd"
-	fi
-	rm -f -- "$tmp"
-}
-
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
     # include .bashrc if it exists
@@ -44,6 +34,8 @@ export QT_QPA_PLATFORMTHEME=kde
 
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.ghcup/bin:$PATH"
+export PATH="$HOME/go/bin:$PATH"
 
 # opam configuration
 test -r /home/trans/.opam/opam-init/init.sh && . /home/trans/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
+
