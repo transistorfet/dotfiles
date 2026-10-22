@@ -132,4 +132,3 @@ function y() {
 eval "$(fzf --bash)"
 export FZF_DEFAULT_COMMAND='rg --files --hidden --smart-case --glob "!.git/*"'
 
-source /home/trans/.config/broot/launcher/bash/br

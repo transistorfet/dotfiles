@@ -88,65 +88,72 @@ bindsym $Alt+Shift+minus move scratchpad
 # If there are multiple scratchpad windows, this command cycles through them.
 bindsym $Alt+minus scratchpad show
 
+set $ScreenCentre DP-0
+set $ScreenRight DP-2
+set $ScreenLeft DP-4
+#set $ScreenCentre DP-1
+#set $ScreenRight DP-2
+#set $ScreenLeft DP-3
+
 # Workspace Output Assignments
-workspace 0 output DP-4
-workspace 80 output DP-4
+workspace 0 output $ScreenLeft
+workspace 80 output $ScreenLeft
 
-workspace 1 output DP-0
-workspace 2 output DP-0
-workspace 3 output DP-0
-workspace 4 output DP-0
-workspace 5 output DP-0
-workspace 6 output DP-0
-workspace 7 output DP-0
-workspace 8 output DP-0
-workspace 9 output DP-0
-workspace 10 output DP-0
-workspace 11 output DP-0
-workspace 12 output DP-0
+workspace 1 output $ScreenCentre
+workspace 2 output $ScreenCentre
+workspace 3 output $ScreenCentre
+workspace 4 output $ScreenCentre
+workspace 5 output $ScreenCentre
+workspace 6 output $ScreenCentre
+workspace 7 output $ScreenCentre
+workspace 8 output $ScreenCentre
+workspace 9 output $ScreenCentre
+workspace 10 output $ScreenCentre
+workspace 11 output $ScreenCentre
+workspace 12 output $ScreenCentre
 
-workspace 21 output DP-0
-workspace 22 output DP-0
-workspace 23 output DP-0
-workspace 24 output DP-0
-workspace 25 output DP-0
-workspace 26 output DP-0
-workspace 27 output DP-0
-workspace 28 output DP-0
-workspace 29 output DP-0
-workspace 30 output DP-0
-workspace 31 output DP-0
-workspace 32 output DP-0
+workspace 21 output $ScreenCentre
+workspace 22 output $ScreenCentre
+workspace 23 output $ScreenCentre
+workspace 24 output $ScreenCentre
+workspace 25 output $ScreenCentre
+workspace 26 output $ScreenCentre
+workspace 27 output $ScreenCentre
+workspace 28 output $ScreenCentre
+workspace 29 output $ScreenCentre
+workspace 30 output $ScreenCentre
+workspace 31 output $ScreenCentre
+workspace 32 output $ScreenCentre
 
-workspace 41 output DP-2
-workspace 42 output DP-2
-workspace 43 output DP-2
-workspace 44 output DP-2
-workspace 45 output DP-2
-workspace 46 output DP-2
-workspace 47 output DP-2
-workspace 48 output DP-2
-workspace 49 output DP-2
-workspace 50 output DP-2
-workspace 51 output DP-2
-workspace 52 output DP-2
+workspace 41 output $ScreenRight
+workspace 42 output $ScreenRight
+workspace 43 output $ScreenRight
+workspace 44 output $ScreenRight
+workspace 45 output $ScreenRight
+workspace 46 output $ScreenRight
+workspace 47 output $ScreenRight
+workspace 48 output $ScreenRight
+workspace 49 output $ScreenRight
+workspace 50 output $ScreenRight
+workspace 51 output $ScreenRight
+workspace 52 output $ScreenRight
 
-workspace 61 output DP-2
-workspace 62 output DP-2
-workspace 63 output DP-2
-workspace 64 output DP-2
-workspace 65 output DP-2
-workspace 66 output DP-2
-workspace 67 output DP-2
-workspace 68 output DP-2
-workspace 69 output DP-2
-workspace 70 output DP-2
-workspace 71 output DP-2
-workspace 72 output DP-2
+workspace 61 output $ScreenRight
+workspace 62 output $ScreenRight
+workspace 63 output $ScreenRight
+workspace 64 output $ScreenRight
+workspace 65 output $ScreenRight
+workspace 66 output $ScreenRight
+workspace 67 output $ScreenRight
+workspace 68 output $ScreenRight
+workspace 69 output $ScreenRight
+workspace 70 output $ScreenRight
+workspace 71 output $ScreenRight
+workspace 72 output $ScreenRight
 
-workspace "00" output DP-4 
-workspace "01" output DP-0
-workspace "02" output DP-2
+workspace "00" output $ScreenLeft
+workspace "01" output $ScreenCentre
+workspace "02" output $ScreenRight
 
 
 bindsym Ctrl+$Alt+grave workspace "00"; workspace "01"; workspace "02"

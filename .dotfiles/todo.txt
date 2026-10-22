@@ -37,5 +37,21 @@ NUSHELL:
     * the tripping point for me so far has been a lack of bash completion support, so apt-get install in particular doesn't autocomplete
 
 KITTY:
-    * I don't like kitty because it doesn't have scrollbars and the developer said he didn't want it and closed the ticket right away
+    * I don't like kitty because it doesn't have scrollbars and the developer said he didn't want them and closed the ticket right away
+
+
+YAZI:
+
+
+OBSIDIAN:
+    * is it possible to easily automate backup of notes if using Sync?
+    * it doesn't seem like I can free-sort notes and move them around
+    * it's harder to find the dates than Joplin, but it seems to store a log of version history which is better
+
+JOPLIN:
+    * some people complain that it doesn't store notes as well, mangled filenames, metadata inserted into notes, etc
+    * it doesn't seem I can move the notes around in the list.  They're always sorted?
+    * it has an option for "use own sort" but I still can't drag the notes around
+    * con: no preview of notes, it just shows the title of the note only
+    * can see create/update dates in Properties of note
 
